@@ -1,75 +1,765 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lê Công Thành — Full-stack Web Developer (Python/Django &amp; Applied AI)</title>
   <meta name="description" content="Portfolio of Lê Công Thành (Thanh Le), Full-stack Web Developer in Ho Chi Minh City specializing in Python/Django backends, web performance, application security, and Applied AI." />
   <meta property="og:title" content="Lê Công Thành — Full-stack Web Developer" />
-  <meta property="og:description" content="Python/Django Web Developer focused on scalable backends, web performance, application security, and Applied AI." />
+  <meta property="og:description" content="Python/Django Full-stack Web Developer building scalable web systems, high-performance frontends, and Applied AI." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tthanhle2001.github.io/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #fafafa;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #f4f4f5;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --text: #09090b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --accent: #0284c7;
+      --accent-soft: #f0f9ff;
+      --accent-border: #bae6fd;
+      --btn-primary-bg: #18181b;
+      --btn-primary-text: #ffffff;
+      --btn-primary-hover: #27272a;
+      --dot-green: #10b981;
+      --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.04);
+      --shadow-md: 0 8px 24px -8px rgba(9, 9, 11, 0.08);
+      --radius: 14px;
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    html.dark {
+      --bg: #09090b;
+      --bg-elevated: #111114;
+      --bg-subtle: #18181b;
+      --border: #27272a;
+      --border-strong: #3f3f46;
+      --text: #fafafa;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.1);
+      --accent-border: rgba(56, 189, 248, 0.25);
+      --btn-primary-bg: #fafafa;
+      --btn-primary-text: #09090b;
+      --btn-primary-hover: #e4e4e7;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 12px 28px -8px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--bg-subtle);
+    }
+
+    .mobile-toggle {
+      display: none;
+    }
+
+    .mobile-menu {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
+      padding: 12px 24px 16px;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mobile-menu a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 6px 0;
+    }
+
+    /* Main spacing */
+    main {
+      padding: 64px 0 88px;
+      display: flex;
+      flex-direction: column;
+      gap: 80px;
+    }
+
+    /* Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--dot-green);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      margin: 0 0 16px;
+      font-size: clamp(32px, 4.5vw, 46px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 28px;
+      font-size: 16px;
+      line-height: 1.68;
+      color: var(--text-secondary);
+      max-width: 560px;
+    }
+
+    .hero-subtitle strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border-color: var(--btn-primary-bg);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: var(--btn-primary-hover);
+      border-color: var(--btn-primary-hover);
+      color: var(--btn-primary-text);
+    }
+
+    /* Engineering Profile Card (Right Hero) */
+    .spec-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .spec-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .spec-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .spec-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--border-strong);
+    }
+
+    .spec-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border);
+      font-size: 13px;
+    }
+
+    .spec-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .spec-key {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .spec-val {
+      font-weight: 500;
+      color: var(--text);
+      text-align: right;
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .section-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 640px;
+    }
+
+    /* Filter Bar — Single clean row */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
     .filter-btn.active {
-      background-color: #0f172a;
-      color: #ffffff;
-      border-color: #0f172a;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border-color: var(--btn-primary-bg);
     }
-    .dark .filter-btn.active {
-      background-color: #38bdf8;
-      color: #0f172a;
-      border-color: #38bdf8;
+
+    /* Projects Layout: Flagship rows + Balanced 2-col client row */
+    .projects-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .flagship-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
+      gap: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .flagship-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .project-meta {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .project-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+    }
+
+    .project-role {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .highlight-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      width: fit-content;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .ext-link:hover {
+      text-decoration: underline;
+    }
+
+    .project-details {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .bullet-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .bullet-list li::marker {
+      color: var(--text-muted);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    /* Balanced 2-col Client Grid */
+    .client-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .client-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease;
+    }
+
+    .client-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .nda-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      width: fit-content;
+    }
+
+    .client-summary {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+
+    /* Tech Stack */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .stack-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stack-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stack-title svg {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Contact Card */
+    .contact-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-top {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 50;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .flagship-card {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+      }
+      .mobile-toggle {
+        display: inline-flex;
+      }
+      main {
+        padding: 44px 0 64px;
+        gap: 60px;
+      }
+      .client-grid,
+      .stack-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-card {
+        padding: 24px;
+      }
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-200">
-  <!-- Navigation -->
-  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-slate-50/85 dark:bg-slate-950/85 backdrop-blur-md">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#top" class="flex items-center gap-2.5 font-semibold tracking-tight text-slate-900 dark:text-white shrink-0">
-        <span class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-sky-400 text-white dark:text-slate-950 flex items-center justify-center text-sm font-bold">TL</span>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">TL</span>
         <span>Thanh Le</span>
       </a>
 
-      <nav class="hidden sm:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300" aria-label="Primary">
-        <a href="#about" class="hover:text-slate-900 dark:hover:text-white transition-colors">About</a>
-        <a href="#projects" class="hover:text-slate-900 dark:hover:text-white transition-colors">Projects</a>
-        <a href="#stack" class="hover:text-slate-900 dark:hover:text-white transition-colors">Tech Stack</a>
-        <a href="#contact" class="hover:text-slate-900 dark:hover:text-white transition-colors">Contact</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#projects">Experience</a>
+        <a href="#stack">Tech Stack</a>
+        <a href="#contact">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-          <svg id="icon-sun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <div class="header-actions">
+        <button id="theme-toggle" type="button" class="icon-btn" aria-label="Toggle color theme">
+          <svg id="icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <svg id="icon-moon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
           </svg>
         </button>
 
-        <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" class="sm:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button id="mobile-menu-btn" type="button" class="icon-btn mobile-toggle" aria-label="Open menu" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -78,315 +768,331 @@
       </div>
     </div>
 
-    <!-- Mobile nav -->
-    <div id="mobile-menu" class="hidden sm:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2 text-sm font-medium">
-      <a href="#about" class="mobile-nav-link block py-1.5 text-slate-700 dark:text-slate-200">About</a>
-      <a href="#projects" class="mobile-nav-link block py-1.5 text-slate-700 dark:text-slate-200">Projects</a>
-      <a href="#stack" class="mobile-nav-link block py-1.5 text-slate-700 dark:text-slate-200">Tech Stack</a>
-      <a href="#contact" class="mobile-nav-link block py-1.5 text-slate-700 dark:text-slate-200">Contact</a>
+    <div id="mobile-menu" class="mobile-menu">
+      <a href="#about" class="mobile-nav-link">About</a>
+      <a href="#projects" class="mobile-nav-link">Experience</a>
+      <a href="#stack" class="mobile-nav-link">Tech Stack</a>
+      <a href="#contact" class="mobile-nav-link">Contact</a>
     </div>
   </header>
 
-  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-16 sm:space-y-20">
+  <main id="top" class="container">
     <!-- Hero -->
-    <section id="about" class="space-y-6">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-sky-50 text-sky-700 border border-sky-200/80 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800/80">
-        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-        <span>Full-stack Web Developer • Ho Chi Minh City, Vietnam</span>
+    <section id="about" class="hero-grid">
+      <div>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>Ho Chi Minh City, Vietnam • BSP Software Services</span>
+        </div>
+
+        <h1 class="hero-title">Lê Công Thành</h1>
+        <p class="hero-subtitle">
+          <strong class="nowrap">Full-stack Web Developer</strong> building and operating production web platforms. I focus on <strong>Python/Django backends, relational databases, web performance, and application security</strong>, while expanding into <strong>Applied AI engineering</strong>.
+        </p>
+
+        <div class="btn-row">
+          <a href="#projects" class="btn btn-primary">
+            <span>View Experience</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>
+          </a>
+          <a href="https://github.com/Tthanhle2001" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
+          <a href="https://www.linkedin.com/in/tthanhle2001" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
+          <button id="copy-email-hero" type="button" class="btn">Copy Email</button>
+        </div>
       </div>
 
-      <div class="space-y-4 max-w-3xl">
-        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
-          Hi, I’m Lê Công Thành.
-        </h1>
-        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-          I build and maintain production web platforms at <strong class="font-semibold text-slate-900 dark:text-white">BSP Software Services</strong>, specializing in <strong class="font-semibold text-slate-900 dark:text-white">Python/Django backends, relational databases, web performance, and application security</strong> — while expanding into <strong class="font-semibold text-slate-900 dark:text-white">Applied AI engineering</strong>.
+      <aside class="spec-card" aria-label="Engineering summary">
+        <div class="spec-header">
+          <div class="spec-dots"><span></span><span></span><span></span></div>
+          <span>engineer.profile</span>
+        </div>
+        <div class="spec-body">
+          <div class="spec-row">
+            <span class="spec-key">role</span>
+            <span class="spec-val">Full-stack Web Developer</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">primary_stack</span>
+            <span class="spec-val">Python, Django 5.2, SQL</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">architecture</span>
+            <span class="spec-val">ASGI/WebSockets, Redis, REST</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">security</span>
+            <span class="spec-val">AES-256-GCM, Fernet, CSP</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">web_perf</span>
+            <span class="spec-val">100/100 PageSpeed &amp; SEO</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">next_focus</span>
+            <span class="spec-val">Applied AI &amp; RAG (pgvector)</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Production Experience -->
+    <section id="projects">
+      <div class="section-head">
+        <span class="section-eyebrow">Production Work</span>
+        <h2 class="section-title">Selected Production Experience</h2>
+        <p class="section-desc">
+          Commercial platforms built and maintained at BSP Software Services. Source code resides in private company repositories under NDA.
         </p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-3 pt-1">
-        <a href="#projects" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 dark:bg-sky-400 dark:text-slate-950 dark:hover:bg-sky-300 transition-colors">
-          <span>View Production Work</span>
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14M13 5l7 7-7 7"></path>
-          </svg>
-        </a>
-        <a href="https://github.com/Tthanhle2001" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-          <span>GitHub</span>
-        </a>
-        <a href="https://www.linkedin.com/in/tthanhle2001" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-          <span>LinkedIn</span>
-        </a>
-        <button id="copy-email-hero" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-          <span>Copy Email</span>
-        </button>
+      <div class="filter-bar" role="tablist" aria-label="Filter production projects">
+        <button type="button" data-filter="all" class="filter-btn active">All (5)</button>
+        <button type="button" data-filter="ai" class="filter-btn">AI &amp; Performance</button>
+        <button type="button" data-filter="security" class="filter-btn">Security &amp; Payments</button>
+        <button type="button" data-filter="client" class="filter-btn">Client Systems</button>
       </div>
 
-      <!-- Highlights strip -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4">
-        <div class="p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70">
-          <div class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Core Focus</div>
-          <div class="mt-1 text-sm font-semibold text-slate-900 dark:text-white">Django 5.2, ASGI/WebSockets &amp; SQL</div>
-        </div>
-        <div class="p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70">
-          <div class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Performance &amp; Security</div>
-          <div class="mt-1 text-sm font-semibold text-slate-900 dark:text-white">100/100 PageSpeed, CSP, AES-256-GCM</div>
-        </div>
-        <div class="p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70">
-          <div class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Applied AI Direction</div>
-          <div class="mt-1 text-sm font-semibold text-slate-900 dark:text-white">LLM APIs, RAG (pgvector) &amp; Testing</div>
-        </div>
-      </div>
+      <div id="projects-container" class="projects-wrap"></div>
     </section>
 
-    <!-- Production Projects -->
-    <section id="projects" class="space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div class="space-y-1.5">
-          <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Selected Production Experience</h2>
-          <p class="text-sm text-slate-600 dark:text-slate-400">
-            Commercial systems built at BSP Software Services. Source code is hosted in private repositories under NDA.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects">
-          <button type="button" data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition-colors">
-            All (<span id="count-all">5</span>)
-          </button>
-          <button type="button" data-filter="ai" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition-colors">
-            AI &amp; Performance
-          </button>
-          <button type="button" data-filter="security" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition-colors">
-            Security &amp; Payments
-          </button>
-          <button type="button" data-filter="client" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition-colors">
-            Client Systems
-          </button>
-        </div>
+    <!-- Tech Stack -->
+    <section id="stack">
+      <div class="section-head">
+        <span class="section-eyebrow">Capabilities</span>
+        <h2 class="section-title">Core Tech Stack</h2>
+        <p class="section-desc">Tools and engineering practices applied across production platforms and ongoing projects.</p>
       </div>
 
-      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-    </section>
-
-    <!-- Core Tech Stack -->
-    <section id="stack" class="space-y-6">
-      <div class="space-y-1.5">
-        <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Core Tech Stack</h2>
-        <p class="text-sm text-slate-600 dark:text-slate-400">Technologies used across production systems and ongoing engineering work.</p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 space-y-3">
-          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Backend</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Python</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Django 5.2</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Django REST Framework</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">FastAPI</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Spring Framework</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Uvicorn (ASGI / WebSockets)</span>
+      <div class="stack-grid">
+        <div class="stack-card">
+          <h3 class="stack-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"></rect><rect x="2" y="14" width="20" height="7" rx="2"></rect></svg>
+            <span>Backend &amp; APIs</span>
+          </h3>
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">Django 5.2</span>
+            <span class="tag">Django REST Framework</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">Spring Framework</span>
+            <span class="tag">Uvicorn (ASGI / WebSockets)</span>
           </div>
         </div>
 
-        <div class="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 space-y-3">
-          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Frontend &amp; Web Performance</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">HTML5 &amp; CSS3</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Tailwind CSS</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">JavaScript</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">PageSpeed / Core Web Vitals</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Technical SEO &amp; JSON-LD</span>
+        <div class="stack-card">
+          <h3 class="stack-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            <span>Frontend &amp; Web Performance</span>
+          </h3>
+          <div class="tag-row">
+            <span class="tag">HTML5 &amp; CSS3</span>
+            <span class="tag">Tailwind CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Core Web Vitals / PageSpeed</span>
+            <span class="tag">Technical SEO &amp; JSON-LD</span>
           </div>
         </div>
 
-        <div class="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 space-y-3">
-          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Database &amp; Infrastructure</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">MySQL</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">PostgreSQL</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Redis</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Linux</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Docker</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Git (GitLab / GitHub)</span>
+        <div class="stack-card">
+          <h3 class="stack-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path></svg>
+            <span>Database &amp; Infrastructure</span>
+          </h3>
+          <div class="tag-row">
+            <span class="tag">MySQL</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Redis</span>
+            <span class="tag">Linux</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Git (GitLab / GitHub)</span>
           </div>
         </div>
 
-        <div class="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 space-y-3">
-          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Security &amp; Applied AI</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">CSP &amp; Rate Limiting</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">AES-256-GCM / Fernet</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">LLM APIs</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">RAG (pgvector)</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">pytest &amp; CI</span>
+        <div class="stack-card">
+          <h3 class="stack-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <span>Security &amp; Applied AI</span>
+          </h3>
+          <div class="tag-row">
+            <span class="tag">CSP &amp; Rate Limiting</span>
+            <span class="tag">AES-256-GCM / Fernet</span>
+            <span class="tag">LLM APIs</span>
+            <span class="tag">RAG (pgvector)</span>
+            <span class="tag">pytest &amp; CI</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="p-6 sm:p-8 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-      <div class="space-y-1.5">
-        <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Let’s Connect</h2>
-        <p class="text-sm text-slate-600 dark:text-slate-400">
-          Open to engineering discussions, backend architecture, and Applied AI Full-stack opportunities.
+    <section id="contact" class="contact-card">
+      <div class="contact-top">
+        <span class="section-eyebrow">Contact</span>
+        <h2 class="section-title">Let’s Connect</h2>
+        <p class="section-desc">
+          Open to engineering discussions, backend architecture, and <span class="nowrap">Applied AI Full-stack</span> opportunities.
         </p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2.5">
-        <a href="mailto:thanhle230290@gmail.com" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 dark:bg-sky-400 dark:text-slate-950 dark:hover:bg-sky-300 transition-colors">
-          <span>thanhle230290@gmail.com</span>
-        </a>
-        <button id="copy-email-footer" type="button" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-          <span>Copy</span>
-        </button>
-        <a href="https://www.linkedin.com/in/tthanhle2001" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-          <span>LinkedIn</span>
-        </a>
-        <a href="https://github.com/Tthanhle2001" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-          <span>GitHub</span>
-        </a>
+      <div class="contact-actions">
+        <a href="mailto:thanhle230290@gmail.com" class="btn btn-primary">thanhle230290@gmail.com</a>
+        <button id="copy-email-footer" type="button" class="btn">Copy Email</button>
+        <a href="https://www.linkedin.com/in/tthanhle2001" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
+        <a href="https://github.com/Tthanhle2001" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
-    © <span id="footer-year">2026</span> Lê Công Thành • Built with clean HTML, Tailwind CSS &amp; GitHub Pages.
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Lê Công Thành</span>
+      <span>Hosted on GitHub Pages • Zero-framework static HTML/CSS</span>
+    </div>
   </footer>
 
-  <!-- Toast notification -->
-  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
-    Email copied to clipboard
-  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied to clipboard</div>
 
   <script>
-    const PROJECTS = [
+    const FLAGSHIP_PROJECTS = [
       {
         id: 'ainhanong',
         name: 'AI Nhà Nông',
-        role: 'Full-stack Developer (End-to-End)',
+        role: 'Full-stack Developer — End-to-End',
+        highlight: 'Django 5.2 • ASGI/WebSockets • 100/100 Lighthouse',
         categories: ['ai', 'security'],
         links: [{ label: 'ainhanong.vn', url: 'https://ainhanong.vn' }],
-        ndaBadge: null,
-        summary: 'Django 5.2 + ASGI/WebSocket platform featuring AI image-based crop/livestock disease diagnosis & chatbot, two-tier B2B subscriptions with VietQR & AES-256-GCM encrypted receipts, real-time Business–Admin chat, CSP/rate-limit security hardening, and 100/100 Lighthouse optimization.',
-        tags: ['Django 5.2', 'ASGI / WebSocket', 'Redis', 'AES-256-GCM', 'AI Diagnosis', 'CSP'],
+        bullets: [
+          'Built image-based crop/livestock disease diagnosis, AI chatbot assistant, interactive agricultural calculators, and 7/30-day market price trend charts.',
+          'Engineered two-tier B2B subscriptions (Core + Add-on) with VietQR billing, AES-256-GCM encrypted receipts, real-time entitlement cache invalidation, and Business–Admin WebSocket chat.',
+          'Hardened application security with Content-Security-Policy, Permissions-Policy, CAPTCHA, rate limiting, and bot fast-blocking.'
+        ],
+        tags: ['Django 5.2', 'Redis', 'Uvicorn ASGI', 'AES-256-GCM', 'CSP', 'Technical SEO'],
       },
       {
         id: 'bodethi',
         name: 'Bộ Đề Thi & Bộ Đề Thi Các Năm',
-        role: 'Full-stack Developer (Core)',
+        role: 'Full-stack Developer — Core',
+        highlight: '100/100 PageSpeed (Mobile & Desktop) • Spring AI Grading',
         categories: ['ai', 'security'],
         links: [
           { label: 'bodethi.vn', url: 'https://bodethi.vn' },
           { label: 'bodethicacnam.vn', url: 'https://bodethicacnam.vn' },
         ],
-        ndaBadge: null,
-        summary: 'Django 5.2 exam portals and a Spring Framework automated grading service (REST APIs, quota management, immutable ledger logs). Implemented signed email verification, user exam moderation with private media protection, Fernet PII encryption, and 100/100/100/100 PageSpeed Insights (Mobile & Desktop).',
+        bullets: [
+          'Developed Django 5.2 exam portals alongside a Spring Framework automated grading service featuring REST APIs, quota pricing, and immutable quota ledger logs.',
+          'Implemented signed email verification, user exam submission/moderation with private media protection, Fernet PII encryption, and multi-host SEO/SMTP routing.',
+          'Achieved 100/100/100/100 PageSpeed Insights on both Mobile & Desktop over HTTP/1.1 via CSS purging, WebP compression, query trimming, and automated test suites.'
+        ],
         tags: ['Django 5.2', 'Spring Framework', 'Fernet', 'PageSpeed 100/100', 'Automated Tests'],
       },
       {
         id: 'viecgannha',
         name: 'Việc Gần Nhà',
-        role: 'Full-stack Developer (Core)',
+        role: 'Full-stack Developer — Core',
+        highlight: 'PII Encryption • Fraud Detection • Payment Audit Logs',
         categories: ['security'],
         links: [{ label: 'viecgannha.vn', url: 'https://viecgannha.vn' }],
-        ndaBadge: null,
-        summary: 'Co-designed database schema with PII encryption, composite indexes, and integrity constraints. Built subscription/credit ledgers with automated payment audit logs, multi-role real-time chat with rule-based Fraud Detection, interview scheduling notifications, and expiration workers.',
+        bullets: [
+          'Co-designed the relational database schema with PII encryption, composite query indexes, and integrity constraints across recruitment and billing models.',
+          'Built company subscription plans, contact-unlock credit ledgers, automated Payment Audit Logs, and business-license verification workflows.',
+          'Implemented multi-role real-time chat with rule-based Fraud Detection, automated spam/violation moderation, interview scheduling notifications, and expiration workers.'
+        ],
         tags: ['Django', 'MySQL', 'Payment Audit Logs', 'Fraud Detection', 'Real-time Chat'],
       },
+    ];
+
+    const CLIENT_PROJECTS = [
       {
         id: 'jpc',
-        name: 'Japanese Language Student Management System',
+        name: 'Japanese Language Student Management',
         role: 'Full-stack Contributor',
+        badge: 'Private Client',
         categories: ['client'],
-        links: [],
-        ndaBadge: 'Private Client',
-        summary: 'Contributed across core full-stack modules including student/candidate management, authentication (login & registration), revenue tracking, and in-app messaging/chat.',
+        summary: 'Developed and maintained core full-stack modules including student/candidate management, authentication (login & registration), revenue tracking, and in-app chat.',
         tags: ['Full-stack', 'Authentication', 'Revenue Tracking', 'In-App Chat'],
       },
       {
         id: 'egrac',
         name: 'Environmental Service Portal (e.grac.vn)',
         role: 'Feature Contributor',
+        badge: 'Client Project',
         categories: ['client'],
-        links: [],
-        ndaBadge: 'Client Project',
-        summary: 'Implemented revenue calculation modules and supporting backend business logic for operational service workflows.',
+        summary: 'Implemented revenue calculation modules and supporting backend business logic for operational waste-service billing workflows.',
         tags: ['Backend Logic', 'Revenue Calculation', 'Web Platform'],
       },
     ];
 
     const EMAIL = 'thanhle230290@gmail.com';
-    let currentFilter = 'all';
     let toastTimer = null;
 
     function renderProjects(filter) {
-      const grid = document.getElementById('projects-grid');
-      if (!grid) return;
-      const items = filter === 'all'
-        ? PROJECTS
-        : PROJECTS.filter((p) => p.categories.includes(filter));
+      const container = document.getElementById('projects-container');
+      if (!container) return;
 
-      grid.innerHTML = items.map((p) => {
+      const flagships = filter === 'all'
+        ? FLAGSHIP_PROJECTS
+        : FLAGSHIP_PROJECTS.filter((p) => p.categories.includes(filter));
+
+      const clients = filter === 'all'
+        ? CLIENT_PROJECTS
+        : CLIENT_PROJECTS.filter((p) => p.categories.includes(filter));
+
+      const flagshipHtml = flagships.map((p) => {
         const linksHtml = p.links.map((l) => (
-          `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-sky-700 dark:text-sky-300 hover:underline">
+          `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="ext-link">
             <span>${l.label}</span>
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg>
           </a>`
         )).join('');
 
-        const badgeHtml = p.ndaBadge
-          ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/70">${p.ndaBadge}</span>`
-          : '';
-
-        const tagsHtml = p.tags.map((t) => (
-          `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${t}</span>`
-        )).join('');
+        const bulletsHtml = p.bullets.map((b) => `<li>${b}</li>`).join('');
+        const tagsHtml = p.tags.map((t) => `<span class="tag">${t}</span>`).join('');
 
         return `
-          <article class="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 flex flex-col justify-between gap-4 hover:border-slate-300 dark:hover:border-slate-700 transition-colors">
-            <div class="space-y-3">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <h3 class="text-base font-semibold text-slate-900 dark:text-white leading-snug">${p.name}</h3>
-                  <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">${p.role}</p>
-                </div>
-                <div class="flex flex-wrap items-center justify-end gap-2 shrink-0">
-                  ${badgeHtml}
-                </div>
+          <article class="flagship-card">
+            <div class="project-meta">
+              <div>
+                <h3 class="project-title">${p.name}</h3>
+                <p class="project-role">${p.role}</p>
+                <div class="highlight-chip">${p.highlight}</div>
               </div>
-              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${p.summary}</p>
+              <div class="project-links">${linksHtml}</div>
             </div>
-            <div class="space-y-3 pt-1">
-              <div class="flex flex-wrap gap-1.5">${tagsHtml}</div>
-              ${linksHtml ? `<div class="flex flex-wrap items-center gap-3 pt-1 border-t border-slate-100 dark:border-slate-800/80">${linksHtml}</div>` : ''}
+            <div class="project-details">
+              <ul class="bullet-list">${bulletsHtml}</ul>
+              <div class="tag-row">${tagsHtml}</div>
             </div>
           </article>
         `;
       }).join('');
+
+      const clientHtml = clients.length > 0
+        ? `<div class="client-grid">${clients.map((c) => {
+            const tagsHtml = c.tags.map((t) => `<span class="tag">${t}</span>`).join('');
+            return `
+              <article class="client-card">
+                <span class="nda-badge">${c.badge}</span>
+                <div>
+                  <h3 class="project-title">${c.name}</h3>
+                  <p class="project-role">${c.role}</p>
+                </div>
+                <p class="client-summary">${c.summary}</p>
+                <div class="tag-row">${tagsHtml}</div>
+              </article>
+            `;
+          }).join('')}</div>`
+        : '';
+
+      container.innerHTML = flagshipHtml + clientHtml;
     }
 
     function showToast(message) {
       const toast = document.getElementById('toast');
       if (!toast) return;
       toast.textContent = message;
-      toast.classList.remove('opacity-0');
-      toast.classList.add('opacity-100');
+      toast.classList.add('show');
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('opacity-100');
-        toast.classList.add('opacity-0');
-      }, 2200);
-    }
-
-    function copyEmail() {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(EMAIL)
-          .then(() => showToast('Copied ' + EMAIL))
-          .catch(() => fallbackCopy(EMAIL));
-      } else {
-        fallbackCopy(EMAIL);
-      }
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
     }
 
     function fallbackCopy(text) {
@@ -402,6 +1108,16 @@
         showToast('Copied ' + text);
       } catch (err) {
         showToast('Email: ' + text);
+      }
+    }
+
+    function copyEmail() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(EMAIL)
+          .then(() => showToast('Copied ' + EMAIL))
+          .catch(() => fallbackCopy(EMAIL));
+      } else {
+        fallbackCopy(EMAIL);
       }
     }
 
@@ -433,7 +1149,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       initTheme();
-      renderProjects(currentFilter);
+      renderProjects('all');
 
       const themeBtn = document.getElementById('theme-toggle');
       if (themeBtn) {
@@ -450,12 +1166,12 @@
       const mobileMenu = document.getElementById('mobile-menu');
       if (menuBtn && mobileMenu) {
         menuBtn.addEventListener('click', () => {
-          const hidden = mobileMenu.classList.toggle('hidden');
-          menuBtn.setAttribute('aria-expanded', String(!hidden));
+          const isOpen = mobileMenu.classList.toggle('open');
+          menuBtn.setAttribute('aria-expanded', String(isOpen));
         });
         document.querySelectorAll('.mobile-nav-link').forEach((link) => {
           link.addEventListener('click', () => {
-            mobileMenu.classList.add('hidden');
+            mobileMenu.classList.remove('open');
             menuBtn.setAttribute('aria-expanded', 'false');
           });
         });
@@ -463,10 +1179,10 @@
 
       document.querySelectorAll('.filter-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          currentFilter = btn.getAttribute('data-filter') || 'all';
+          const filter = btn.getAttribute('data-filter') || 'all';
           document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
-          renderProjects(currentFilter);
+          renderProjects(filter);
         });
       });
 
