@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lê Công Thành — Full-stack Web Developer (Python/Django &amp; Applied AI)</title>
+  <meta name="description" content="Portfolio of Lê Công Thành (Thanh Le), Full-stack Web Developer in Ho Chi Minh City specializing in Python/Django backends, web performance, application security, and Applied AI." />
+  <meta property="og:title" content="Lê Công Thành — Full-stack Web Developer" />
+  <meta property="og:description" content="Python/Django Web Developer focused on scalable backends, web performance, application security, and Applied AI." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tthanhle2001.github.io/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .filter-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .dark .filter-btn.active {
+      background-color: #38bdf8;
+      color: #0f172a;
+      border-color: #38bdf8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-200">
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-slate-50/85 dark:bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 font-semibold tracking-tight text-slate-900 dark:text-white shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-sky-400 text-white dark:text-slate-950 flex items-center justify-center text-sm font-bold">TL</span>
+        <span>Thanh Le</span>
+      </a>
+
+      <nav class="hidden sm:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300" aria-label="Primary">
+        <a href="#about" class="hover:text-slate-900 dark:hover:text-white transition-colors">About</a>
+        <a href="#projects" class="hover:text-slate-900 dark:hover:text-white transition-colors">Projects</a>
+        <a href="#stack" class="hover:text-slate-900 dark:hover:text-white transition-colors">Tech Stack</a>
+        <a href="#contact" class="hover:text-slate-900 dark:hover:text-white transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <svg id="icon-sun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" class="sm:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile nav -->
+    <div id="mobile-menu" class="hidden sm:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#about" class="mobile-nav-link block py-1.5 text-slate-700 dark:text-slate-200">About</a>
+      <a href="#projects" class="mobile-nav-link block py-1.5 text-slate-700 dark:text-slate-200">Projects</a>
+      <a href="#stack" class="mobile-nav-link block py-1.5 text-slate-700 dark:text-slate-200">Tech Stack</a>
+      <a href="#contact" class="mobile-nav-link block py-1.5 text-slate-700 dark:text-slate-200">Contact</a>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-16 sm:space-y-20">
+    <!-- Hero -->
+    <section id="about" class="space-y-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-sky-50 text-sky-700 border border-sky-200/80 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800/80">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span>Full-stack Web Developer • Ho Chi Minh City, Vietnam</span>
+      </div>
+
+      <div class="space-y-4 max-w-3xl">
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+          Hi, I’m Lê Công Thành.
+        </h1>
+        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+          I build and maintain production web platforms at <strong class="font-semibold text-slate-900 dark:text-white">BSP Software Services</strong>, specializing in <strong class="font-semibold text-slate-900 dark:text-white">Python/Django backends, relational databases, web performance, and application security</strong> — while expanding into <strong class="font-semibold text-slate-900 dark:text-white">Applied AI engineering</strong>.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <a href="#projects" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 dark:bg-sky-400 dark:text-slate-950 dark:hover:bg-sky-300 transition-colors">
+          <span>View Production Work</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7"></path>
+          </svg>
+        </a>
+        <a href="https://github.com/Tthanhle2001" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <span>GitHub</span>
+        </a>
+        <a href="https://www.linkedin.com/in/tthanhle2001" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <span>LinkedIn</span>
+        </a>
+        <button id="copy-email-hero" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <span>Copy Email</span>
+        </button>
+      </div>
+
+      <!-- Highlights strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4">
+        <div class="p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70">
+          <div class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Core Focus</div>
+          <div class="mt-1 text-sm font-semibold text-slate-900 dark:text-white">Django 5.2, ASGI/WebSockets &amp; SQL</div>
+        </div>
+        <div class="p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70">
+          <div class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Performance &amp; Security</div>
+          <div class="mt-1 text-sm font-semibold text-slate-900 dark:text-white">100/100 PageSpeed, CSP, AES-256-GCM</div>
+        </div>
+        <div class="p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70">
+          <div class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Applied AI Direction</div>
+          <div class="mt-1 text-sm font-semibold text-slate-900 dark:text-white">LLM APIs, RAG (pgvector) &amp; Testing</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Production Projects -->
+    <section id="projects" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Selected Production Experience</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400">
+            Commercial systems built at BSP Software Services. Source code is hosted in private repositories under NDA.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects">
+          <button type="button" data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition-colors">
+            All (<span id="count-all">5</span>)
+          </button>
+          <button type="button" data-filter="ai" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition-colors">
+            AI &amp; Performance
+          </button>
+          <button type="button" data-filter="security" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition-colors">
+            Security &amp; Payments
+          </button>
+          <button type="button" data-filter="client" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 transition-colors">
+            Client Systems
+          </button>
+        </div>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- Core Tech Stack -->
+    <section id="stack" class="space-y-6">
+      <div class="space-y-1.5">
+        <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Core Tech Stack</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400">Technologies used across production systems and ongoing engineering work.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 space-y-3">
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Backend</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Python</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Django 5.2</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Django REST Framework</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">FastAPI</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Spring Framework</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Uvicorn (ASGI / WebSockets)</span>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 space-y-3">
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Frontend &amp; Web Performance</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">HTML5 &amp; CSS3</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Tailwind CSS</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">JavaScript</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">PageSpeed / Core Web Vitals</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Technical SEO &amp; JSON-LD</span>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 space-y-3">
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Database &amp; Infrastructure</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">MySQL</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">PostgreSQL</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Redis</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Linux</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Docker</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Git (GitLab / GitHub)</span>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 space-y-3">
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Security &amp; Applied AI</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">CSP &amp; Rate Limiting</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">AES-256-GCM / Fernet</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">LLM APIs</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">RAG (pgvector)</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">pytest &amp; CI</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="p-6 sm:p-8 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div class="space-y-1.5">
+        <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Let’s Connect</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400">
+          Open to engineering discussions, backend architecture, and Applied AI Full-stack opportunities.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <a href="mailto:thanhle230290@gmail.com" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 dark:bg-sky-400 dark:text-slate-950 dark:hover:bg-sky-300 transition-colors">
+          <span>thanhle230290@gmail.com</span>
+        </a>
+        <button id="copy-email-footer" type="button" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <span>Copy</span>
+        </button>
+        <a href="https://www.linkedin.com/in/tthanhle2001" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <span>LinkedIn</span>
+        </a>
+        <a href="https://github.com/Tthanhle2001" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <span>GitHub</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+    © <span id="footer-year">2026</span> Lê Công Thành • Built with clean HTML, Tailwind CSS &amp; GitHub Pages.
+  </footer>
+
+  <!-- Toast notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    Email copied to clipboard
+  </div>
+
+  <script>
+    const PROJECTS = [
+      {
+        id: 'ainhanong',
+        name: 'AI Nhà Nông',
+        role: 'Full-stack Developer (End-to-End)',
+        categories: ['ai', 'security'],
+        links: [{ label: 'ainhanong.vn', url: 'https://ainhanong.vn' }],
+        ndaBadge: null,
+        summary: 'Django 5.2 + ASGI/WebSocket platform featuring AI image-based crop/livestock disease diagnosis & chatbot, two-tier B2B subscriptions with VietQR & AES-256-GCM encrypted receipts, real-time Business–Admin chat, CSP/rate-limit security hardening, and 100/100 Lighthouse optimization.',
+        tags: ['Django 5.2', 'ASGI / WebSocket', 'Redis', 'AES-256-GCM', 'AI Diagnosis', 'CSP'],
+      },
+      {
+        id: 'bodethi',
+        name: 'Bộ Đề Thi & Bộ Đề Thi Các Năm',
+        role: 'Full-stack Developer (Core)',
+        categories: ['ai', 'security'],
+        links: [
+          { label: 'bodethi.vn', url: 'https://bodethi.vn' },
+          { label: 'bodethicacnam.vn', url: 'https://bodethicacnam.vn' },
+        ],
+        ndaBadge: null,
+        summary: 'Django 5.2 exam portals and a Spring Framework automated grading service (REST APIs, quota management, immutable ledger logs). Implemented signed email verification, user exam moderation with private media protection, Fernet PII encryption, and 100/100/100/100 PageSpeed Insights (Mobile & Desktop).',
+        tags: ['Django 5.2', 'Spring Framework', 'Fernet', 'PageSpeed 100/100', 'Automated Tests'],
+      },
+      {
+        id: 'viecgannha',
+        name: 'Việc Gần Nhà',
+        role: 'Full-stack Developer (Core)',
+        categories: ['security'],
+        links: [{ label: 'viecgannha.vn', url: 'https://viecgannha.vn' }],
+        ndaBadge: null,
+        summary: 'Co-designed database schema with PII encryption, composite indexes, and integrity constraints. Built subscription/credit ledgers with automated payment audit logs, multi-role real-time chat with rule-based Fraud Detection, interview scheduling notifications, and expiration workers.',
+        tags: ['Django', 'MySQL', 'Payment Audit Logs', 'Fraud Detection', 'Real-time Chat'],
+      },
+      {
+        id: 'jpc',
+        name: 'Japanese Language Student Management System',
+        role: 'Full-stack Contributor',
+        categories: ['client'],
+        links: [],
+        ndaBadge: 'Private Client',
+        summary: 'Contributed across core full-stack modules including student/candidate management, authentication (login & registration), revenue tracking, and in-app messaging/chat.',
+        tags: ['Full-stack', 'Authentication', 'Revenue Tracking', 'In-App Chat'],
+      },
+      {
+        id: 'egrac',
+        name: 'Environmental Service Portal (e.grac.vn)',
+        role: 'Feature Contributor',
+        categories: ['client'],
+        links: [],
+        ndaBadge: 'Client Project',
+        summary: 'Implemented revenue calculation modules and supporting backend business logic for operational service workflows.',
+        tags: ['Backend Logic', 'Revenue Calculation', 'Web Platform'],
+      },
+    ];
+
+    const EMAIL = 'thanhle230290@gmail.com';
+    let currentFilter = 'all';
+    let toastTimer = null;
+
+    function renderProjects(filter) {
+      const grid = document.getElementById('projects-grid');
+      if (!grid) return;
+      const items = filter === 'all'
+        ? PROJECTS
+        : PROJECTS.filter((p) => p.categories.includes(filter));
+
+      grid.innerHTML = items.map((p) => {
+        const linksHtml = p.links.map((l) => (
+          `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-sky-700 dark:text-sky-300 hover:underline">
+            <span>${l.label}</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg>
+          </a>`
+        )).join('');
+
+        const badgeHtml = p.ndaBadge
+          ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/70">${p.ndaBadge}</span>`
+          : '';
+
+        const tagsHtml = p.tags.map((t) => (
+          `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${t}</span>`
+        )).join('');
+
+        return `
+          <article class="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 flex flex-col justify-between gap-4 hover:border-slate-300 dark:hover:border-slate-700 transition-colors">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="text-base font-semibold text-slate-900 dark:text-white leading-snug">${p.name}</h3>
+                  <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">${p.role}</p>
+                </div>
+                <div class="flex flex-wrap items-center justify-end gap-2 shrink-0">
+                  ${badgeHtml}
+                </div>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${p.summary}</p>
+            </div>
+            <div class="space-y-3 pt-1">
+              <div class="flex flex-wrap gap-1.5">${tagsHtml}</div>
+              ${linksHtml ? `<div class="flex flex-wrap items-center gap-3 pt-1 border-t border-slate-100 dark:border-slate-800/80">${linksHtml}</div>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function copyEmail() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(EMAIL)
+          .then(() => showToast('Copied ' + EMAIL))
+          .catch(() => fallbackCopy(EMAIL));
+      } else {
+        fallbackCopy(EMAIL);
+      }
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Copied ' + text);
+      } catch (err) {
+        showToast('Email: ' + text);
+      }
+    }
+
+    function applyTheme(dark) {
+      const html = document.documentElement;
+      const sun = document.getElementById('icon-sun');
+      const moon = document.getElementById('icon-moon');
+      if (dark) {
+        html.classList.add('dark');
+        if (sun) sun.classList.remove('hidden');
+        if (moon) moon.classList.add('hidden');
+      } else {
+        html.classList.remove('dark');
+        if (sun) sun.classList.add('hidden');
+        if (moon) moon.classList.remove('hidden');
+      }
+    }
+
+    function initTheme() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem('portfolio_theme');
+      } catch (e) {
+        saved = null;
+      }
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(saved ? saved === 'dark' : prefersDark);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderProjects(currentFilter);
+
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const isDark = !document.documentElement.classList.contains('dark');
+          applyTheme(isDark);
+          try {
+            localStorage.setItem('portfolio_theme', isDark ? 'dark' : 'light');
+          } catch (e) {}
+        });
+      }
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          const hidden = mobileMenu.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', String(!hidden));
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.getAttribute('data-filter') || 'all';
+          document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderProjects(currentFilter);
+        });
+      });
+
+      const copyHero = document.getElementById('copy-email-hero');
+      const copyFooter = document.getElementById('copy-email-footer');
+      if (copyHero) copyHero.addEventListener('click', copyEmail);
+      if (copyFooter) copyFooter.addEventListener('click', copyEmail);
+    });
+  </script>
+</body>
+</html>
